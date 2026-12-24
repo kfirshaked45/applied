@@ -7,19 +7,19 @@
 
 Students and junior developers looking for their first tech job apply on autopilot: they send the **same generic CV** to many postings, rarely read what each job actually asks for, and **almost never hear back**. They don't know which of their real experience matters for a given job, or what they are missing.
 
-We want each application to be **deliberate**: the candidate understands the job quickly, sends a CV that puts their *relevant, real* experience first, and knows what to learn next.
+We want each application to be **deliberate**: the candidate understands the job quickly, sends a CV that puts their _relevant, real_ experience first, and knows what to learn next.
 
 (Several solutions could fit this: a checklist, a coach, a spreadsheet, a tool. Applied is one of them.)
 
 ## 2. Stakeholders
 
-| Who | Role | What they care about |
-|---|---|---|
-| CS students, junior devs | Users | Less time per application, better response rate, knowing their gaps |
-| Recruiters / hiring managers | Affected (read the output) | CV claims are **true**. An invented skill misleads them, which is why every bullet is verified against evidence |
-| Companies whose postings are pasted | Affected | Their posting text is stored and summarized; we don't scrape or republish it |
-| Course lecturer | Approver | Process is visible in the repo: spec, plan, verification, audit trail |
-| Kfir | Maintainer / developer | Finish by 14 Jan 2027, learn LLM backend work, $0 running cost |
+| Who                                 | Role                       | What they care about                                                                                            |
+| ----------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| CS students, junior devs            | Users                      | Less time per application, better response rate, knowing their gaps                                             |
+| Recruiters / hiring managers        | Affected (read the output) | CV claims are **true**. An invented skill misleads them, which is why every bullet is verified against evidence |
+| Companies whose postings are pasted | Affected                   | Their posting text is stored and summarized; we don't scrape or republish it                                    |
+| Course lecturer                     | Approver                   | Process is visible in the repo: spec, plan, verification, audit trail                                           |
+| Kfir                                | Maintainer / developer     | Finish by 14 Jan 2027, learn LLM backend work, $0 running cost                                                  |
 
 ## 3. Definition of done
 
@@ -47,19 +47,19 @@ Things someone might reasonably expect, which Applied will **not** do:
 
 ## 5. Reverse interview log
 
-| # | Agent question | Kfir's answer (short) |
-|---|---|---|
-| 1 | Last time you applied, what took the most time / was most annoying? | Finding jobs, never hearing back, autopilot sending the same CV without really reading the job |
-| 2 | Who uses it, and who else is affected? | Students, junior devs; maybe companies/recruiters but unsure how. Agent pointed out recruiters and companies are *affected*, not users |
-| 3 | 3 checkable things a stranger can do on demo day? | Tailored CV that shows him "in a good light"; quick job summary without the fluff, incl. what the company does; list of missing skills + what to learn/build |
-| 3b | What does "send" and "good light" mean? | Base CV + extracted info + user's own notes → job-specific CV emphasizing relevant experience. Wanted both copy and email. Company info from posting only |
-| 4 | What might people expect that it won't do? | Auto-apply (name suggests it). Agreed: cover letters out too |
-| 5 | LLM budget? | $0, free models for now. Site and outputs in English (Israeli tech CVs are English) |
-| 6 | Will pasted postings be in Hebrew? | Mostly English, but Hebrew must be supported; test it |
+| #   | Agent question                                                      | Kfir's answer (short)                                                                                                                                        |
+| --- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Last time you applied, what took the most time / was most annoying? | Finding jobs, never hearing back, autopilot sending the same CV without really reading the job                                                               |
+| 2   | Who uses it, and who else is affected?                              | Students, junior devs; maybe companies/recruiters but unsure how. Agent pointed out recruiters and companies are _affected_, not users                       |
+| 3   | 3 checkable things a stranger can do on demo day?                   | Tailored CV that shows him "in a good light"; quick job summary without the fluff, incl. what the company does; list of missing skills + what to learn/build |
+| 3b  | What does "send" and "good light" mean?                             | Base CV + extracted info + user's own notes → job-specific CV emphasizing relevant experience. Wanted both copy and email. Company info from posting only    |
+| 4   | What might people expect that it won't do?                          | Auto-apply (name suggests it). Agreed: cover letters out too                                                                                                 |
+| 5   | LLM budget?                                                         | $0, free models for now. Site and outputs in English (Israeli tech CVs are English)                                                                          |
+| 6   | Will pasted postings be in Hebrew?                                  | Mostly English, but Hebrew must be supported; test it                                                                                                        |
 
 ### Assumptions the agent made (confirm or correct)
 
-- **A1** "Good light" = reorder and emphasize *real* experience; never add a skill without evidence.
+- **A1** "Good light" = reorder and emphasize _real_ experience; never add a skill without evidence.
 - **A2** Email sending is a stretch goal, not MVP (agent pushed back; Kfir didn't object).
 - **A3** Scraping and a mobile app are out of scope (proposed by agent, not objected to).
 - **A4** One user = one private board; no sharing, no teams, no admin.
