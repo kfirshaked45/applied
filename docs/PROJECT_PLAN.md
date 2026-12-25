@@ -57,7 +57,7 @@ Things someone might reasonably expect, which Applied will **not** do:
 | 5   | LLM budget?                                                         | $0, free models for now. Site and outputs in English (Israeli tech CVs are English)                                                                          |
 | 6   | Will pasted postings be in Hebrew?                                  | Mostly English, but Hebrew must be supported; test it                                                                                                        |
 
-### Assumptions the agent made (confirm or correct)
+### Assumptions the agent made (reviewed with Kfir on 2026-12-24: all confirmed except A3, pending)
 
 - **A1** "Good light" = reorder and emphasize _real_ experience; never add a skill without evidence.
 - **A2** Email sending is a stretch goal, not MVP (agent pushed back; Kfir didn't object).
