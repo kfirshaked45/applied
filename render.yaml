@@ -1,0 +1,19 @@
+# Render Blueprint: one web service runs Express, which also serves the built React app.
+# In Render: New → Blueprint → pick this repo. You'll be asked for MONGODB_URI.
+services:
+  - type: web
+    name: applied
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false # you paste the Atlas connection string in the Render dashboard
+      - key: JWT_SECRET
+        generateValue: true # Render creates a long random secret for you
