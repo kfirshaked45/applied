@@ -90,10 +90,11 @@ A web app that helps CS students and junior developers manage job applications a
    - The app reads them and builds the **Profile**: skill chips (React, Node, Python…), each with evidence ("Sombrello — README", "CV — Experience").
    - The user can confirm, edit, add or remove skills. The Profile is the single source of truth for everything later.
 
-2. **Board (home)**
-   - Kanban columns: **Saved → Applied → Interviewing → Offer → Closed**, with drag and drop.
-   - Card: company, role, a **match ring** (e.g. 72%), the top 2–3 missing skills as red chips, and "3d since last action".
-   - Top bar: **+ Add job**, search, and filter by status or score.
+2. **Jobs list (home, tab "Jobs")**, decided by Kfir on 2026-12-26
+   - One row per job: role, company, status, **match score** (Step 3), "3d since last change". Filter chips: **To send** (default) · Applied · Interviewing · Offer · Closed · All.
+   - Tick rows, then act on all of them: **Prepare CVs** (Step 3), Mark as applied, Delete.
+   - Top bar: tabs, search, **+ Add job**.
+   - **Board (tab "Track")**: the same jobs as kanban columns **Saved → Applied → Interviewing → Offer → Closed** with drag and drop, for following a job after you apply. Cards later get the match ring and the top missing skills.
 
 3. **Add job (modal)**
    - A large paste box for the posting text (Hebrew or English; text uses `dir="auto"`).
@@ -276,7 +277,7 @@ Phase 8 (stretch) only if step 4 ends early.
 **Current phase:** 0/1 code written on branch `feat/auth-board` (2026-12-25), waiting on Kfir's review + Atlas/Render accounts. Framing done (`docs/PROJECT_PLAN.md`, A1–A8 confirmed except A3 pending), contract in `docs/API_CONTRACT.md`.
 
 - Phase 0 left: Atlas cluster + Render deploy (Kfir's accounts). Phase 1 left: review + merge.
-- Review handoff: `docs/reviews/2026-12-25-step1.md` in the repo. Kfir replies there/in chat.
+- Review handoff: `docs/reviews/2026-12-25-step1.md` in the repo (updated 26 Dec: list view is home, board moved to a Track tab). Kfir replies in chat.
 - Local tests need a MongoDB binary: `MONGOMS_SYSTEM_BINARY=/path/to/mongod` if fastdl.mongodb.org is blocked (cloud sandbox). CI downloads it normally.
   **Notes / open decisions:**
 - LLM provider and model: _TBD in Step 2._ $0 budget. Candidates: Groq free (30 RPM, 1,000/day) or OpenRouter `:free` (50/day without credit, too tight for evals). See review file §6.
