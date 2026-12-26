@@ -39,7 +39,24 @@ export function useJobActions() {
     onSuccess: ({ jobs }) => qc.setQueryData(jobsKey, jobs),
   });
 
+  // Bulk actions from the list page. One request per job is fine at board size;
+  // ids go in reverse so they keep their order on top of the target column.
+  const setStatus = useMutation({
+    mutationFn: async (v: { ids: string[]; status: JobStatus }) => {
+      for (const id of [...v.ids].reverse()) await api.moveJob(id, v.status, 0);
+    },
+    onSettled: refresh,
+  });
+  const removeMany = useMutation({
+    mutationFn: async (ids: string[]) => {
+      for (const id of ids) await api.deleteJob(id);
+    },
+    onSettled: refresh,
+  });
+
   return {
+    setStatus,
+    removeMany,
     create: useMutation({
       mutationFn: (input: JobInput) => api.createJob(input),
       onSuccess: refresh,
