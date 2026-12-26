@@ -25,7 +25,7 @@ We want each application to be **deliberate**: the candidate understands the job
 
 Each item is pass/fail on the **deployed** site, using a fresh account.
 
-1. **Account + board:** a stranger can register, log in, add a job by hand, drag it between columns (Saved → Applied → Interviewing → Offer → Closed), refresh, and see it where they left it.
+1. **Account + jobs:** a stranger can register, log in, add a job by hand, see it in the **Jobs list** under "To send", tick several jobs and mark them applied, then open the **Track** tab and drag a job between columns (Saved → Applied → Interviewing → Offer → Closed), refresh, and see it where they left it.
 2. **Profile:** uploading a CV (PDF) + GitHub username + optional free-text notes produces a skill list where **every skill links to at least one source** (CV section, repo README, or note).
 3. **Job summary:** pasting a posting shows title, a one-line company description (from the posting only), a ≤3-line summary, and the must-have skills. On **5 real postings (≥1 in Hebrew)**, every must-have a human marked is present.
 4. **Tailored CV:** for a saved job, Applied produces 4–6 CV bullets in English. **Every bullet shows its source**, and a fake requirement (e.g. "10 years Kubernetes") produces **no** bullet claiming it. Bullets can be copied and the CV downloaded as PDF.
@@ -57,7 +57,7 @@ Things someone might reasonably expect, which Applied will **not** do:
 | 5   | LLM budget?                                                         | $0, free models for now. Site and outputs in English (Israeli tech CVs are English)                                                                          |
 | 6   | Will pasted postings be in Hebrew?                                  | Mostly English, but Hebrew must be supported; test it                                                                                                        |
 
-### Assumptions the agent made (confirm or correct)
+### Assumptions the agent made (reviewed with Kfir on 2026-12-24: all confirmed except A3, pending)
 
 - **A1** "Good light" = reorder and emphasize _real_ experience; never add a skill without evidence.
 - **A2** Email sending is a stretch goal, not MVP (agent pushed back; Kfir didn't object).
