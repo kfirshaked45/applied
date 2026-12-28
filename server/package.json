@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "oxlint src",
     "test": "vitest run",
-    "seed:demo": "tsx --env-file-if-exists=.env src/seed-demo.ts"
+    "seed:demo": "tsx --env-file-if-exists=.env src/seed-demo.ts",
+    "llm:try": "tsx --env-file-if-exists=.env src/llm/try.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

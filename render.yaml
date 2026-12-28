@@ -17,3 +17,5 @@ services:
         sync: false # you paste the Atlas connection string in the Render dashboard
       - key: JWT_SECRET
         generateValue: true # Render creates a long random secret for you
+      - key: LLM_API_KEY
+        sync: false # Groq key; the site starts without it, only AI features need it
