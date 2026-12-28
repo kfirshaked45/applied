@@ -264,8 +264,8 @@ Each phase ends with a **Done when** check. **Stop after each phase**, summarize
 
 Phase 8 (stretch) only if step 4 ends early.
 
-- [ ] Phase 0 — Setup
-- [ ] Phase 1 — Auth + Board
+- [x] Phase 0 — Setup
+- [x] Phase 1 — Auth + Board
 - [ ] Phase 2 — Profile ingestion
 - [ ] Phase 3 — Posting extraction
 - [ ] Phase 4 — Matching + gaps
@@ -274,13 +274,13 @@ Phase 8 (stretch) only if step 4 ends early.
 - [ ] Phase 7 — Polish + submit
 - [ ] Phase 8 — Stretch
 
-**Current phase:** 0/1 code written on branch `feat/auth-board` (2026-12-25), waiting on Kfir's review + Atlas/Render accounts. Framing done (`docs/PROJECT_PLAN.md`, A1–A8 confirmed except A3 pending), contract in `docs/API_CONTRACT.md`.
+**Current phase:** 2, started 2026-12-28. Step 1 is merged (PR #2) and live at https://applied-dp68.onrender.com.
 
-- Phase 0 left: Atlas cluster + Render deploy (Kfir's accounts). Phase 1 left: review + merge.
-- Review handoff: `docs/reviews/2026-12-25-step1.md` in the repo (updated 26 Dec: list view is home, board moved to a Track tab). Kfir replies in chat.
+- Spec and task order for Step 2: `docs/specs/step2-llm.md`. Now on task 1 (`askLLM`), which Kfir writes.
+- Step 1 review questions were answered on 26 Dec. Don't ask them again.
 - Local tests need a MongoDB binary: `MONGOMS_SYSTEM_BINARY=/path/to/mongod` if fastdl.mongodb.org is blocked (cloud sandbox). CI downloads it normally.
   **Notes / open decisions:**
-- LLM provider and model: _TBD in Step 2._ $0 budget. Candidates: Groq free (30 RPM, 1,000/day) or OpenRouter `:free` (50/day without credit, too tight for evals). See review file §6.
+- LLM provider and model: Groq free plan, `openai/gpt-oss-120b` (2026-12-28). 10 requests/min and 100/day per model, so cache results and batch items. Details in the Step 2 spec.
 - Embedding model: _TBD in Step 2._ Candidates: Atlas Automated Embedding (Voyage, 200M free tokens one-time) or Gemini embedding free tier (trains on data, so no real CVs). Atlas M0 allows max 3 search/vector indexes.
 - Job input: paste text (A3 card pending: paste now + URL import later recommended).
 - App name: **Applied** (decided 2026-12-21)
