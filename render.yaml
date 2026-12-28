@@ -13,6 +13,8 @@ services:
         value: production
       - key: NODE_VERSION
         value: "22"
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1" # the test-only in-memory MongoDB must not download a ~100 MB binary on every build
       - key: MONGODB_URI
         sync: false # you paste the Atlas connection string in the Render dashboard
       - key: JWT_SECRET
