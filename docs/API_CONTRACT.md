@@ -30,6 +30,21 @@
 
 AI fields (`extracted`, `match`, `bullets`) come in Step 2+, see AGENTS.md §4.
 
+### Skill (one skill on the user's list, added in Step 2)
+
+| Field                 | Type                                           | Notes                                                                   |
+| --------------------- | ---------------------------------------------- | ----------------------------------------------------------------------- |
+| userId                | ObjectId → User                                | owner                                                                   |
+| name                  | string, required                               | short common name, e.g. "React" [K]                                     |
+| key                   | string, required                               | `skillKey(name)`: lowercase, no spaces, dots or dashes. Unique per user |
+| sources               | list of `{ kind: cv \| github \| note, text }` | the line it came from. Only guards against skills the AI invents [K]    |
+| hidden                | boolean, default false                         | a deleted skill is hidden, not erased                                   |
+| createdAt / updatedAt | date                                           | set by Mongoose                                                         |
+
+- One list per user, filled automatically from CVs, GitHub, projects and notes. We believe what the user says. [K]
+- Open: when a hidden skill may come back. Suggested: the same line keeps it hidden, a new line brings it back. [C, not confirmed]
+- No skill routes yet.
+
 ## Rules
 
 - **Auth** = JWT in an **httpOnly cookie** named `token`, valid 7 days, `sameSite=lax`, `secure` in production. [C]
