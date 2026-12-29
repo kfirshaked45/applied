@@ -276,7 +276,7 @@ Phase 8 (stretch) only if step 4 ends early.
 
 **Current phase:** 2, started 2026-12-28. Step 1 is merged (PR #2) and live at https://applied-dp68.onrender.com.
 
-- Spec and task order for Step 2: `docs/specs/step2-llm.md`. Tasks 1 (`askLLM`, PR #3) and 2 (`Skill` model, PR #4) are merged. Now on task 3 (CV text to numbered pieces), which Kfir writes.
+- Spec and task order for Step 2: `docs/specs/step2-llm.md`. Tasks 1 (`askLLM`, PR #3) and 2 (`Skill` model, PR #4) are merged. Task 3 is half done: `splitCv` (CV text to numbered pieces, PR #6) is merged, reading text out of a PDF is not built yet. Next is task 4 (skill extraction), which Kfir writes.
 - Step 1 review questions were answered on 26 Dec. Don't ask them again.
 - Local tests need a MongoDB binary: `MONGOMS_SYSTEM_BINARY=/path/to/mongod` if fastdl.mongodb.org is blocked (cloud sandbox). CI downloads it normally.
   **Notes / open decisions:**
