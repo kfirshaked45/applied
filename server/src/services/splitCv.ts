@@ -12,6 +12,26 @@ export interface Piece {
  *    A blank line or a new bullet ends it.
  * 3. The bullet mark (-, •, *) is not part of the text.
  */
-export function splitCv(_text: string): Piece[] {
-  throw new Error("splitCv is not written yet");
+const BULLET = /^[-•*]\s*/; // a bullet mark at the start, plus spaces after it
+
+export function splitCv(text: string): Piece[] {
+  const pieces: Piece[] = [];
+  let inBullet = false;
+
+  for (const rawLine of text.split("\n")) {
+    const line = rawLine.trim();
+
+    if (line === "") {
+      inBullet = false;
+    } else if (BULLET.test(line)) {
+      inBullet = true;
+      pieces.push({ id: pieces.length + 1, text: line.replace(BULLET, "") });
+    } else if (inBullet) {
+      pieces[pieces.length - 1].text += " " + line;
+    } else {
+      pieces.push({ id: pieces.length + 1, text: line });
+    }
+  }
+
+  return pieces;
 }
