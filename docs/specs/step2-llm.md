@@ -44,3 +44,16 @@ Sources: [rate limits](https://console.groq.com/docs/rate-limits), [services agr
 - A bullet that wraps onto the next line stays one piece, until a blank line or a new bullet. This was Kfir's idea: look for bullet marks.
 - Not by sentence: CV lines often have no full stop, and "B.Sc." and "Node.js" contain dots.
 - Known limit: a heading right after a bullet, with no blank line, is joined to that bullet.
+
+## Task 4 rules
+
+`extractSkills(settings, pieces, existingNames)` in `server/src/services/extractSkills.ts`. Prompt in `server/src/llm/prompts/extract-skills.md`.
+
+- The AI gets the numbered pieces and the user's existing skill names. It answers with JSON only: `{ "skills": [{ "name": "React", "pieceIds": [3, 7] }] }`.
+- Names are short and common ("React", not "ReactJS"). If the skill is already on the user's list, reuse that name.
+- We believe what the user says. The piece numbers only catch skills the AI invents.
+- **Shape:** check the answer with zod. If it isn't JSON or has the wrong shape, ask once more, then throw.
+- **Piece check, in code:** remove piece numbers that don't exist. A skill with none left is dropped, without a retry.
+- An error from the provider (such as 429) is not retried, because that would spend another call.
+- Known limit: a real piece number can still be the wrong piece. The check doesn't catch that.
+- Saving the skills to the database is not part of this task.
