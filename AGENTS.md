@@ -156,8 +156,8 @@ README.md
 ## 4. Data model (MVP)
 
 - **User**: email, passwordHash, createdAt
-- **Profile**: userId, skills[] `{ name, level?, evidenceIds[] }`, updatedAt
-- **Evidence**: userId, source `cv | github`, sourceRef (file/repo/section), text (chunk), embedding[]
+- **Skill** (replaced Profile on 2026-12-29): one skill on the user's list, with the lines it came from. Fields in `docs/API_CONTRACT.md`
+- **Evidence** (planned, revisit at the embeddings task): userId, source `cv | github`, sourceRef (file/repo/section), text (chunk), embedding[]
 - **Job**: userId, status, rawText, language, extracted `{ title, company, seniority, mustHave[], niceToHave[], stack[], redFlags[] }`, match `{ score, breakdown, requirements[] { text, status: met|partial|missing, evidenceIds[] }, gaps[] { skill, suggestion } }`, bullets[] `{ text, evidenceIds[], verified }`, notes, timeline[], createdAt, updatedAt
 
 ---
@@ -276,7 +276,7 @@ Phase 8 (stretch) only if step 4 ends early.
 
 **Current phase:** 2, started 2026-12-28. Step 1 is merged (PR #2) and live at https://applied-dp68.onrender.com.
 
-- Spec and task order for Step 2: `docs/specs/step2-llm.md`. Now on task 1 (`askLLM`), which Kfir writes.
+- Spec and task order for Step 2: `docs/specs/step2-llm.md`. Tasks 1 (`askLLM`, PR #3) and 2 (`Skill` model, PR #4) are merged. Now on task 3 (CV text to numbered pieces), which Kfir writes.
 - Step 1 review questions were answered on 26 Dec. Don't ask them again.
 - Local tests need a MongoDB binary: `MONGOMS_SYSTEM_BINARY=/path/to/mongod` if fastdl.mongodb.org is blocked (cloud sandbox). CI downloads it normally.
   **Notes / open decisions:**
