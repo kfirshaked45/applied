@@ -1,4 +1,4 @@
-import type { LlmSettings } from "./settings.js";
+import type { LlmSettings } from "./settings.ts";
 
 export type Message = {
   role: "system" | "user" | "assistant";
@@ -21,6 +21,31 @@ export async function askLLM(
   _settings: LlmSettings,
   _messages: Message[],
 ): Promise<LlmResult> {
-  // TODO(Kfir): task 1
-  throw new Error("askLLM is not written yet");
+  const start = Date.now();
+  const res = await fetch(`${_settings.baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${_settings.apiKey}`,
+    },
+    body: JSON.stringify({
+      model: _settings.model,
+      messages: _messages,
+    }),
+  });
+  if (!res.ok) throw new Error(`LLM REQUEST FAILED: ${res.status}`);
+  const data = await res.json();
+  console.log(
+    "LLM call",
+    data.model,
+    data.usage.prompt_tokens,
+    data.usage.completion_tokens,
+  );
+  return {
+    text: data.choices[0].message.content,
+    model: data.model,
+    inputTokens: data.usage.prompt_tokens, // what you sent
+    outputTokens: data.usage.completion_tokens, // what it wrote
+    ms: Date.now() - start, // how long it took
+  };
 }
