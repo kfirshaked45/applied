@@ -35,3 +35,12 @@ Sources: [rate limits](https://console.groq.com/docs/rate-limits), [services agr
 - If the provider answers with an error status, throw an error that includes the status code.
 - Log one line per call with model, tokens and time. **Never log the key or the message text**, because it will contain CVs.
 - Retries come later, in task 4.
+
+## Task 3 rules
+
+`splitCv(text)` in `server/src/services/splitCv.ts`, no AI.
+
+- Every line is one numbered piece, starting at 1. Blank lines are skipped.
+- A bullet that wraps onto the next line stays one piece, until a blank line or a new bullet. This was Kfir's idea: look for bullet marks.
+- Not by sentence: CV lines often have no full stop, and "B.Sc." and "Node.js" contain dots.
+- Known limit: a heading right after a bullet, with no blank line, is joined to that bullet.
