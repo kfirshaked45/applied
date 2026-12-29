@@ -156,7 +156,8 @@ README.md
 ## 4. Data model (MVP)
 
 - **User**: email, passwordHash, createdAt
-- **Skill** (replaced Profile and Evidence on 2026-12-29): one skill on the user's list, with the lines it came from. Fields in `docs/API_CONTRACT.md`
+- **Skill** (replaced Profile on 2026-12-29): one skill on the user's list, with the lines it came from. Fields in `docs/API_CONTRACT.md`
+- **Evidence** (planned, revisit at the embeddings task): userId, source `cv | github`, sourceRef (file/repo/section), text (chunk), embedding[]
 - **Job**: userId, status, rawText, language, extracted `{ title, company, seniority, mustHave[], niceToHave[], stack[], redFlags[] }`, match `{ score, breakdown, requirements[] { text, status: met|partial|missing, evidenceIds[] }, gaps[] { skill, suggestion } }`, bullets[] `{ text, evidenceIds[], verified }`, notes, timeline[], createdAt, updatedAt
 
 ---
